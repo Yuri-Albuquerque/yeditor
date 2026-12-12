@@ -47,7 +47,7 @@ jobs:
     name: Packaging contract regressions
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install icon conversion tool
         run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
       - name: Check shell syntax and packaging launchers
@@ -63,7 +63,7 @@ jobs:
       built: ${{ steps.flag.outputs.built }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
       - name: Fetch tags
@@ -86,7 +86,7 @@ jobs:
 
       - name: Set up Docker Buildx
         if: steps.diff.outputs.skip != 'true'
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Check libvterm attribute compatibility (Ubuntu 22.04)
         if: steps.diff.outputs.skip != 'true'
@@ -110,7 +110,7 @@ jobs:
 
       - name: Upload artifact (Linux)
         if: steps.diff.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: yeditor-linux
           path: dist/Yeditor-x86_64.AppImage
@@ -129,7 +129,7 @@ jobs:
       built: ${{ steps.flag.outputs.built }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
       - name: Fetch tags
@@ -181,7 +181,7 @@ jobs:
 
       - name: Upload artifact (macOS)
         if: steps.diff.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: yeditor-macos
           path: yeditor-macos.zip
@@ -206,7 +206,7 @@ jobs:
       (needs.linux.outputs.built == 'true' || needs.macos.outputs.built == 'true')
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
       - name: Fetch tags
@@ -217,7 +217,7 @@ jobs:
         run: echo "date=$(date +'%Y%m%d-%H%M')" >> "$GITHUB_OUTPUT"
 
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: yeditor-*
           path: download
@@ -247,7 +247,7 @@ jobs:
           git push -f origin "${{ env.NIGHTLY_TAG }}"
 
       - name: Create/Update unified nightly pre-release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: steps.collect.outputs.files != ''
         with:
           tag_name: ${{ env.NIGHTLY_TAG }}
